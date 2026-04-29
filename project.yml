@@ -1,0 +1,34 @@
+name: snipsnap
+options:
+  bundleIdPrefix: com.kartik
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  snipsnap:
+    type: application
+    platform: macOS
+    sources:
+      - path: snipsnap
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kartik.snipsnap
+        PRODUCT_NAME: snipsnap
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSUIElement: YES
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 Kartik Mehra"
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "snipsnap records microphone audio during screen captures when mic audio is enabled."
+        INFOPLIST_KEY_NSCameraUsageDescription: "snipsnap does not use the camera in v1."
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_ENTITLEMENTS: snipsnap/snipsnap.entitlements
